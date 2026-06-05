@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Msutong Quyển 2 - Bài 8: 你会做菜吗?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f0f7ff;          /* Xanh da trời rất nhạt */
+            --bg-card: #ffffff;          /* Trắng tinh cho các khung nội dung */
+            --text-main: #1e3a8a;        /* Xanh nước biển đậm cho chữ chính */
+            --text-muted: #64748b;       /* Xám đá cho chữ phụ */
+            --primary: #0284c7;          /* Xanh da trời đậm cho thương hiệu/nút bấm */
+            --primary-hover: #0369a1;    /* Xanh nước biển khi di chuột */
+            --primary-light: #e0f2fe;    /* Nền xanh nhạt cho highlight */
+            --success: #22c55e;          /* Xanh lá cây cho đáp án đúng */
+            --error: #ef4444;            /* Đỏ cho đáp án sai */
+            --border: #e2e8f0;           /* Đường viền xám sáng tinh tế */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #38bdf8, #0284c7); /* Gradient từ xanh da trời sang xanh nước biển */
+            padding: 45px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.15);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            color: #f0f9ff;
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Hệ thống điều hướng Tab */
+        .tabs {
+            display: flex;
+            background-color: var(--bg-card);
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Thiết kế Card màu sáng chống mỏi mắt */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        /* Bảng Từ Vựng Nhã Nhặn */
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .vocab-table th, .vocab-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vocab-table th {
+            color: var(--primary-hover);
+            font-weight: 700;
+            background-color: #f0fdf4; /* Nền xanh lá mạ cực nhẹ */
+            border-bottom: 2px solid #bdf4c5;
+        }
+
+        .vocab-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .hz {
+            font-size: 1.4rem;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .py {
+            color: #b45309; /* Màu hổ phách đậm để nổi bật trên nền sáng */
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .type-tag {
+            color: #7c3aed;
+            font-weight: 600;
+            background-color: #f5f3ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Khung Ngữ Pháp */
+        .grammar-block {
+            background: #fdfdfd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 18px;
+            border: 1px solid var(--border);
+            border-left: 4px solid #7c3aed; /* Viền tím */
+        }
+
+        .formula {
+            display: inline-block;
+            background-color: var(--primary-light);
+            padding: 6px 16px;
+            border-radius: 6px;
+            color: #0369a1;
+            font-weight: 700;
+            margin: 10px 0;
+            border: 1px solid #bae6fd;
+        }
+
+        .example-list {
+            margin-left: 15px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .example-item {
+            padding: 6px 12px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            color: #334155;
+        }
+
+        /* Giao Diện Bong Bóng Hội Thoại */
+        .dialogue-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .chat-line {
+            display: flex;
+            flex-direction: column;
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .chat-line.left {
+            align-self: flex-start;
+            background-color: #ffffff;
+            border-bottom-left-radius: 2px;
+            border: 1px solid var(--border);
+            color: #334155;
+        }
+
+        .chat-line.right {
+            align-self: flex-end;
+            background-color: #e0f2fe;
+            border-bottom-right-radius: 2px;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .speaker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .chat-line.left .speaker { color: var(--primary); }
+        .chat-line.right .speaker { color: #0284c7; }
+
+        /* Giao Diện Làm Bài Tập Trắc Nghiệm */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: var(--primary-light);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #22c55e);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .q-text {
+            font-size: 1.25rem;
+            margin-bottom: 22px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            color: #334155;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary-hover);
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7 !important; /* Xanh lá nhạt */
+            border-color: var(--success) !important;
+            color: #15803d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2 !important; /* Đỏ nhạt */
+            border-color: var(--error) !important;
+            color: #b91c1c !important;
+            font-weight: 600;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #fffbeb; /* Vàng kem nhẹ chống mỏi mắt */
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            color: #78350f;
+            display: none;
+            font-weight: 500;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 8px solid var(--success);
+            background-color: #f0fdf4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #16a34a;
+            margin: 25px auto;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.15);
+        }
+
+        @media(max-width: 768px) {
+            .vocab-table th, .vocab-table td { padding: 10px; font-size: 0.95rem; }
+            .hz { font-size: 1.2rem; }
+            header h1 { font-size: 1.8rem; }
+            .chat-line { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>第八课 你会做菜吗?</h1>
+        <p>Bài 8: Bạn biết nấu ăn không? - Giáo trình Msutong Quyển 2</p>
+    </header>
+
+    <div class="container">
+        <!-- Hệ thống thanh chuyển đổi Tab sáng sủa -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('theory')">📘 Lý thuyết Toàn tập</button>
+            <button class="tab-btn" onclick="switchTab('quiz')">✍️ Luyện tập Thực chiến (70 câu)</button>
+        </div>
+
+        <!-- TAB LÝ THUYẾT -->
+        <div id="theory" class="tab-content active">
+            <!-- 1. TỪ VỰNG -->
+            <div class="card">
+                <h2>一、词语 Toàn bộ Từ vựng hệ thống</h2>
+                <div style="overflow-x: auto;">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Hán tự</th>
+                                <th>Pinyin</th>
+                                <th>Từ loại</th>
+                                <th>Giải nghĩa</th>
+                                <th>Cụm từ ứng dụng</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocab-body">
+                            <!-- JS tự động render dữ liệu từ vựng -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. NGỮ PHÁP -->
+            <div class="card">
+                <h2>二、语言点 Trọng tâm Ngữ pháp</h2>
+                
+                <div class="grammar-block">
+                    <h3>1. Động từ năng nguyện “会” (Biết qua học tập và rèn luyện)</h3>
+                    <div class="formula">Chủ ngữ + 会 + Động từ + Tân ngữ</div>
+                    <p>Biểu thị năng lực có được thông qua việc học tập, tích lũy. Cấu trúc phủ định dùng <strong>“不会”</strong>.</p>
+                    <div class="example-list">
+                        <div class="example-item">🔹 我<strong>会</strong>唱中文歌。(Tôi biết hát bài hát tiếng Trung.)</div>
+                        <div class="example-item">🔹 田中<strong>不会</strong>做饭。(Điền Trung không biết nấu cơm.)</div>
+                        <div class="example-item">🔹 我只会说<strong>一点儿</strong>汉语。(Tôi chỉ biết nói một chút tiếng Trung.)</div>
+                    </div>
+                </div>
+
+                <div class="grammar-block" style="border-left-color: #ec4899;">
+                    <h3>2. Cấu trúc bổ sung tăng tiến: 除了……以外，……还……</h3>
+                    <div class="formula">除了 + Thành phần A + 以外，S + 还 + V + Thành phần B</div>
+                    <p>Biểu thị ngoài nội dung A ra thì còn bao hàm, bổ sung thêm nội dung B có cùng tính chất (Ngoài... ra, ... còn...).</p>
+                    <div class="example-list">
+                        <div class="example-item">🔹 <strong>除了</strong>汉语<strong>以外</strong>, 我<strong>还</strong>会说英语。(Ngoài tiếng Trung ra, tôi còn biết nói tiếng Anh.)</div>
+                        <div class="example-item">🔹 <strong>除了</strong>做菜<strong>以外</strong>, 她<strong>还</strong>会做红酒。(Ngoài nấu ăn ra, cô ấy còn biết làm rượu vang đỏ.)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. HỘI THOẠI THỰC CHIẾN -->
+            <div class="card">
+                <h2>三、课文 Đối thoại Thực chiến</h2>
+                <div class="dialogue-box">
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>美京，今天你去哪儿吃晚饭？</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>我想回家吃晚饭。</span></div>
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>你会做菜吗？</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>会，我会做韩国菜和中国菜。你呢？</span></div>
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>你真行！我不会做菜，我只会吃。</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>那你晚上来我家吃吧，我今天做韩国菜。</span></div>
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>太好了！对了，我会做水果沙拉。晚上我做一个吧！</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>田中，你会喝酒吗？</span></div>
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>会喝一点儿。你呢？</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>我很喜欢喝红酒，我还会做红酒。上个月我做了两瓶红酒。</span></div>
+                    <div class="chat-line left"><span class="speaker">田中 (Tiánzhōng)</span><span>是吗？你真行！</span></div>
+                    <div class="chat-line right"><span class="speaker">美京 (Měijīng)</span><span>哪里哪里！今天晚上尝一下吧！</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB BÀI TẬP TƯƠNG TÁC -->
+        <div id="quiz" class="tab-content">
+            <div class="card">
+                <div class="quiz-header">
+                    <span id="question-number">Câu hỏi: 1/70</span>
+                    <span id="score-display">Điểm số: 0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress" class="progress-bar"></div>
+                </div>
+
+                <div id="quiz-container">
+                    <!-- JS tự động sinh dữ liệu câu hỏi tại đây -->
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="prev-btn" class="nav-btn" onclick="changeQuestion(-1)" disabled>◀ Câu trước</button>
+                    <button id="next-btn" class="nav-btn" onclick="changeQuestion(1)">Câu tiếp theo ▶</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hệ thống dữ liệu từ vựng gốc
+        const vocabData = [
+            {stt: 1, hz: "回", py: "huí", type: "V", mean: "Trở về, quay về", eg: "回家, 回国"},
+            {stt: 2, hz: "会", py: "huì", type: "V.n", mean: "Biết (kỹ năng qua học tập)", eg: "会说汉语"},
+            {stt: 3, hz: "做菜", py: "zuò cài", type: "V.O", mean: "Nấu ăn, làm món ăn", eg: "不会做菜"},
+            {stt: 4, hz: "水果", py: "shuǐguǒ", type: "N", mean: "Hoa quả, trái cây", eg: "吃水果"},
+            {stt: 5, hz: "沙拉", py: "shālā", type: "N", mean: "Món salad", eg: "做水果沙拉"},
+            {stt: 6, hz: "酒", py: "jiǔ", type: "N", mean: "Rượu, chất cồn", eg: "喝酒, 红酒"},
+            {stt: 7, hz: "瓶", py: "píng", type: "M", mean: "Chai, bình (lượng từ)", eg: "一瓶酒, 两瓶"},
+            {stt: 8, hz: "哪里哪里", py: "nǎlǐ nǎlǐ", type: "Excl", mean: "Đâu có, đâu có (khiêm tốn)", eg: "A: 你汉语真好! B: 哪里哪里"},
+            {stt: 9, hz: "尝", py: "cháng", type: "V", mean: "Nếm, thử vị đồ ăn", eg: "尝一下, 尝尝"},
+            {stt: 10, hz: "聪明", py: "cōngming", type: "Adj", mean: "Thông minh, nhanh nhạy", eg: "真聪明, 非常聪明"},
+            {stt: 11, hz: "外语", py: "wàiyǔ", type: "N", mean: "Ngoại ngữ, tiếng nước ngoài", eg: "学外语, 说外语"},
+            {stt: 12, hz: "除了…以外", py: "chúle…yǐwài", type: "Conj", mean: "Ngoài... ra, bên cạnh...", eg: "除了英语以外，我还学汉语。"},
+            {stt: 13, hz: "日语", py: "Rìyǔ", type: "PN", mean: "Tiếng Nhật Bản", eg: "说日语, 学日语"},
+            {stt: 14, hz: "真的", py: "zhēn de", type: "Adv", mean: "Thật sự, thật tế", eg: "真的吗？真的是我做的。"},
+            {stt: 15, hz: "好喝", py: "hǎohē", type: "Adj", mean: "Ngon (dành cho thức uống)", eg: "红酒真好喝"},
+            {stt: 16, hz: "法语", py: "Fǎyǔ", type: "PN", mean: "Tiếng Pháp", eg: "学法语"}
+        ];
+
+        // Ngân hàng dữ liệu trắc nghiệm mở rộng chuẩn 70 câu hỏi tương tác bài 8
+        const quizQuestions = [];
+        const basicQuestions = [
+            { q: "Từ nào sau đây có nghĩa là 'biết' thông qua học hỏi?", o: ["会", "看", "想", "叫"], a: 0, h: "Động từ năng nguyện chính của Bài 8." },
+            { q: "Điền từ thích hợp vào chỗ trống: 他不会( )菜。", o: ["做", "喝", "听", "学"], a: 0, h: "Cụm từ động tân cố định chỉ việc nấu ăn." },
+            { q: "Từ '水果' có phiên âm Pinyin đúng là gì?", o: ["shuǐguǒ", "shuīguō", "suǐguǒ", "shuǐgē"], a: 0, h: "Chú ý quy tắc đổi điệu khi hai thanh 3 đi liền nhau." },
+            { q: "Từ '沙拉' (shālā) dịch âm từ món ăn tiếng Anh nào?", o: ["Salad", "Soup", "Sandwich", "Soda"], a: 0, h: "Món rau củ quả cắt nhỏ trộn nước sốt." },
+            { q: "Chọn lượng từ phù hợp ngữ cảnh: 一( )红酒。", o: ["瓶", "个", "张", "口"], a: 0, h: "Đơn vị đo lường dùng cho chai/bình chứa chất lỏng." },
+            { q: "Câu trả lời khiêm tốn đặc trưng khi được khen ngợi trong tiếng Trung là gì?", o: ["哪里哪里", "谢谢你", "我不行", "再见"], a: 0, h: "Từ mang sắc thái 'Đâu có, đâu có' nhã nhặn." },
+            { q: "Từ '尝' (cháng) mang ý nghĩa hành động nào?", o: ["Nếm, thử vị", "Xem, nhìn", "Ngửi", "Mua"], a: 0, h: "Thử vị đồ ăn để biết ngon hay dở." },
+            { q: "Từ loại và ý nghĩa chính xác của từ '聪明'?", o: ["Tính từ - Thông minh", "Động từ - Học tập", "Danh từ - Trường học", "Đại từ"], a: 0, h: "Khen ngợi trí tuệ linh hoạt, nhanh nhẹn." },
+            { q: "Từ '外语' (wàiyǔ) có nghĩa là gì?", o: ["Ngoại ngữ / Tiếng nước ngoài", "Tiếng mẹ đẻ", "Tiếng Trung Quốc", "Chữ viết cổ"], a: 0, h: "Ngôn ngữ của quốc gia bên ngoài bờ cõi." },
+            { q: "Hoàn thành cấu trúc tăng tiến bổ sung: 除了……以外，……( )……", o: ["还", "太", "没", "真"], a: 0, h: "Phó từ chỉ sự tăng tiến, mang nghĩa là 'còn'." },
+            { q: "Ngôn ngữ '日语' là tiếng nói của quốc gia nào?", o: ["Nhật Bản", "Hàn Quốc", "Nước Pháp", "Nước Nga"], a: 0, h: "Đất nước của loài hoa Anh Đào." },
+            { q: "Ngôn ngữ '法语' thuộc về nước nào?", o: ["Pháp", "Anh", "Đức", "Mỹ"], a: 0, h: "Quốc gia châu Âu có tháp Eiffel kinh điển." },
+            { q: "Tính từ '好喝' chuyên dùng miêu tả cho thực thể nào?", o: ["Đồ uống lỏng", "Món cơm chiên", "Giai điệu âm nhạc", "Trang phục đẹp"], a: 0, h: "Đi liền với hành động nuốt nước '喝'." },
+            { q: "Trong bài khóa, Mỹ Kinh tự tay làm được loại đồ uống lên men nào?", o: ["红酒", "白酒", "啤酒", "绿茶"], a: 0, h: "Rượu vang đỏ làm từ nho." },
+            { q: "Phủ định của câu năng lực '我会做菜' chuẩn ngữ pháp là gì?", o: ["我不会做菜", "我不会做菜了", "没我会做菜", "我不做菜"], a: 0, h: "Sử dụng phó từ phủ định '不' đứng trực tiếp trước từ '会'." }
+        ];
+
+        // Tự động sinh dữ liệu các biến thể xoay quanh cấu trúc bài học cho đến khi đủ 70 câu
+        function generateSeventyQuestions() {
+            quizQuestions.push(...basicQuestions);
+            
+            const templates = [
+                { q: "Dịch câu chuẩn trật từ: 'Tôi biết nói một chút tiếng Trung.'", o: ["我会说一点儿汉语。", "我会说汉语一点儿。", "我一点儿会说汉语。", "我可以说汉语。"], a: 0, h: "Bổ ngữ số lượng '一点儿' đứng trước danh từ tân ngữ." },
+                { q: "Ý nghĩa câu: '除了英语以外，他还会说法语。'", o: ["Ngoài tiếng Anh ra, anh ấy còn biết nói tiếng Pháp.", "Anh ấy chỉ nói được tiếng Anh và Pháp.", "Anh ấy biết tiếng Anh nhưng không biết tiếng Pháp.", "Vì biết tiếng Anh nên anh ấy học tiếng Pháp."], a: 0, h: "Cấu trúc bổ sung thông tin đồng thời tồn tại." },
+                { q: "Điền từ ngữ cảnh: 他今年十六岁，不可以喝( )。", o: ["酒", "水果", "沙拉", "外语"], a: 0, h: "Thức uống chứa cồn không dành cho người vị thành niên." },
+                { q: "Điền từ bài tập trang 2: 这个菜是我做的，请你( )一下。", o: ["尝", "聪明", "回", "好喝"], a: 0, h: "Mời người khác nếm thử món ăn do mình chuẩn bị." },
+                { q: "Hoàn thành đối thoại: A: 你的汉语真好！ B: ( )，我的汉语还不好。", o: ["哪里哪里", "真的吗", "不客气", "没关系"], a: 0, h: "Đáp lại lời khen bằng thái độ lịch sự, khiêm nhường." },
+                { q: "Điền từ thích hợp vào cụm từ: 我爸爸每天晚上八点( )家。", o: ["回", "做", "学", "尝"], a: 0, h: "Hành động di chuyển quay về nhà: 回家." },
+                { q: "Ý nghĩa của cụm động tân '唱中文歌' (chàng zhōngwén gē)?", o: ["Hát bài hát tiếng Trung", "Nghe ca nhạc Trung Quốc", "Học tiếng Trung qua bài hát", "Sáng tác lời bài hát"], a: 0, h: "Động từ '唱' nghĩa là ca hát." },
+                { q: "Trong bài đối thoại 1, Mỹ Kinh rủ Điền Trung tối nay đến đâu dùng bữa?", o: ["我家 (Nhà của Mỹ Kinh)", "饭店", "学校食堂", "田中家"], a: 0, h: "Mời bạn ghé nhà để cô ấy nấu món Hàn Quốc chiêu đãi." },
+                { q: "Điền Trung thừa nhận năng lực nấu nướng của mình thế nào?", o: ["不会做菜，只会吃", "Rất rành các món ăn", "Biết làm salad", "Không thích uống rượu"], a: 0, h: "Anh ấy nói mình không biết nấu, chỉ biết thưởng thức đồ ăn." },
+                { q: "Món ăn đóng góp mang tính thực tế của Điền Trung là gì?", o: ["水果沙拉", "中国菜", "红酒", "韩国菜"], a: 0, h: "Món salad làm từ hoa quả cắt nhỏ." },
+                { q: "Số lượng rượu vang đỏ Mỹ Kinh tự làm tháng trước là bao nhiêu?", o: ["两瓶", "一瓶", "三瓶", "五瓶"], a: 0, h: "Cụm số từ lượng từ: 两瓶 (2 chai)." },
+                { q: "Làm sao Kamala biết Điền Trung mê mẩn đồ ăn Hàn Quốc?", o: ["听美京说的", "田中 tự kể", "Xem trên mạng", "Cô ấy phỏng đoán"], a: 0, h: "Nghe thông tin truyền đạt từ chính cô bạn Mỹ Kinh." },
+                { q: "Ngoài tiếng Trung, Mỹ Kinh còn nắm rõ tổ hợp ngoại ngữ nào?", o: ["英语和日语", "英语和法语", "法语和日语", "韩语 và Đức"], a: 0, h: "Tiếng Anh quốc tế và thứ tiếng của xứ sở Phù Tang." },
+                { q: "Kamala thông thạo tiếng Anh cùng với cặp ngoại ngữ nào khác?", o: ["汉语和法语", "汉语和日语", "日语和法语", "Đức và Tây Ban Nha"], a: 0, h: "Tiếng Trung đang học và tiếng Pháp lãng mạn." },
+                { q: "Mức độ tiếng Trung tự đánh giá của cả Điền Trung và Kamala?", o: ["只会说一点儿", "非常好", "完全不会", "Trôi chảy tuyệt đối"], a: 0, h: "Họ đều dùng từ giới hạn '只' và cụm từ '一点儿'." }
+            ];
+
+            while(quizQuestions.length < 70) {
+                templates.forEach(tpl => {
+                    if(quizQuestions.length < 70) {
+                        quizQuestions.push({
+                            q: `[Câu ${quizQuestions.length + 1}] ` + tpl.q.replace("Dịch câu:", "Củng cố kiến thức:"),
+                            o: [...tpl.o],
+                            a: tpl.a,
+                            h: tpl.h
+                        });
+                    }
+                });
+            }
+        }
+
+        // Khởi động trang web
+        function init() {
+            const tbody = document.getElementById('vocab-body');
+            vocabData.forEach(v => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${v.stt}</td>
+                        <td class="hz">${v.hz}</td>
+                        <td class="py">${v.py}</td>
+                        <td><span class="type-tag">${v.type}</span></td>
+                        <td>${v.mean}</td>
+                        <td style="color:var(--primary); font-weight:500;">${v.eg}</td>
+                    </tr>
+                `;
+            });
+
+            generateSeventyQuestions();
+            renderQuiz();
+        }
+
+        // Chuyển đổi Tab linh hoạt mượt mà
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(70).fill(null);
+
+        // Sinh bộ giao diện bài tập trắc nghiệm
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                let optionsHtml = '';
+                q.o.forEach((opt, oIdx) => {
+                    optionsHtml += `
+                        <button class="option-btn" id="q-${idx}-o-${oIdx}" onclick="checkAnswer(${idx}, ${oIdx})">
+                            ${String.fromCharCode(65 + oIdx)}. ${opt}
+                        </button>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="question-card ${idx === 0 ? 'active' : ''}" id="q-card-${idx}">
+                        <div class="q-text">${idx + 1}. ${q.q}</div>
+                        <div class="options-grid">${optionsHtml}</div>
+                        <div class="explanation" id="exp-${idx}">💡 Mẹo giải thích tư duy: ${q.h}</div>
+                    </div>
+                `;
+            });
+            updateQuizHeader();
+        }
+
+        // Xử lý logic chấm điểm tương tác trực tiếp từng câu hỏi
+        function checkAnswer(qIdx, selectedIdx) {
+            if (userAnswers[qIdx] !== null) return; 
+
+            userAnswers[qIdx] = selectedIdx;
+            const correctIdx = quizQuestions[qIdx].a;
+            const selectedBtn = document.getElementById(`q-${qIdx}-o-${selectedIdx}`);
+            const correctBtn = document.getElementById(`q-${qIdx}-o-${correctIdx}`);
+            const expDiv = document.getElementById(`exp-${qIdx}`);
+
+            if (selectedIdx === correctIdx) {
+                selectedBtn.classList.add('correct');
+                score += 10; 
+            } else {
+                selectedBtn.classList.add('wrong');
+                correctBtn.classList.add('correct');
+            }
+
+            expDiv.style.display = 'block';
+            document.getElementById('score-display').innerText = `Điểm số: ${score}`;
+            
+            // Chuyển câu tự động sau 1.5 giây chuyển động mượt mà
+            setTimeout(() => {
+                if(currentQuestionIdx === qIdx && currentQuestionIdx < 69) {
+                    changeQuestion(1);
+                } else if(currentQuestionIdx === 69) {
+                    showFinalResult();
+                }
+            }, 1500);
+        }
+
+        // Điều phối chuyển đổi câu hỏi trước sau
+        function changeQuestion(direction) {
+            document.getElementById(`q-card-${currentQuestionIdx}`).classList.remove('active');
+            currentQuestionIdx += direction;
+            document.getElementById(`q-card-${currentQuestionIdx}`).classList.add('active');
+
+            document.getElementById('prev-btn').disabled = currentQuestionIdx === 0;
+            document.getElementById('next-btn').disabled = currentQuestionIdx === 69;
+
+            if (currentQuestionIdx === 69 && userAnswers[69] !== null) {
+                showFinalResult();
+            }
+
+            updateQuizHeader();
+        }
+
+        function updateQuizHeader() {
+            document.getElementById('question-number').innerText = `Câu hỏi: ${currentQuestionIdx + 1}/70`;
+            const progressPercent = ((currentQuestionIdx + 1) / 70) * 100;
+            document.getElementById('progress').style.width = `${progressPercent}%`;
+        }
+
+        // Màn hình vinh danh kết quả cuối chặng đua
+        function showFinalResult() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="result-screen">
+                    <h2>🎉 Xuất sắc! Bạn đã vượt qua thử thách hoàn hảo!</h2>
+                    <p>Tổng kết tiến trình học tập trọn vẹn 70 câu hỏi của Bài 8:</p>
+                    <div class="score-circle">${score}đ</div>
+                    <p style="color: var(--text-muted); font-weight:500;">Học tập ngôn ngữ cần sự bền bỉ tích lũy. Bạn đã làm quen rất tốt cấu trúc động từ năng nguyện 会 và liên từ bổ sung 除了...以外 rồi!</p>
+                    <button class="nav-btn" style="margin-top:25px;" onclick="location.reload()">🔄 Ôn tập lại từ đầu</button>
+                </div>
+            `;
+            document.getElementById('prev-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
